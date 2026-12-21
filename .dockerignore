@@ -1,0 +1,12 @@
+.git
+.github
+docs/
+screenshots/
+kubernetes/
+wisecow/
+README.md
+LICENSE
+.env
+*.pem
+*.key
+certs/
