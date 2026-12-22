@@ -1,0 +1,4 @@
+[2026-12-22 10:41:31] https://example.com : UP (HTTP 200)
+[2026-12-22 10:42:07] http://127.0.0.1:9999 : DOWN (HTTP 000 or connection failure)
+[2026-12-22 10:47:54] https://example.com : UP (HTTP 200)
+[2026-12-22 10:50:46] http://127.0.0.1:9999 : DOWN (HTTP 000 or connection failure)
