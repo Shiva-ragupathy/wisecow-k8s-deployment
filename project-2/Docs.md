@@ -338,3 +338,56 @@ Verify it here:
 [View Project 2 documentation on GitHub](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment/blob/main/project-2/README.md)
 
 **Demonstration tip:** During your assessment, show the system monitor's normal output and alert test first, then demonstrate the application checker with both the successful URL and unavailable local URL.
+
+
+# Screenshot Evidence – Problem Statement 2
+
+The following screenshots demonstrate the execution and testing of both Linux automation projects.
+
+## 1. System Health Monitoring Script
+
+**Project:** [System Health Monitoring](./system-health-monitor/)
+
+### 1.1 System Health Monitoring Output
+
+The screenshot demonstrates Linux resource monitoring, including CPU, memory, disk utilization, and process count.
+
+![System Health Monitoring Output](./system-health-monitor/screenshots/health%20monitor%20out.png)
+
+### 1.2 Monitoring and Alert Testing
+
+The screenshot demonstrates the monitoring script's output and threshold-based alert functionality.
+
+![System Monitoring and Alerts](./system-health-monitor/screenshots/monitoring.png)
+
+## 2. Application Health Checker
+
+**Project:** [Application Health Checker](./application-health-checker/)
+
+### 2.1 Successful Application Health Check
+
+The screenshot demonstrates a successful HTTP health check against the test endpoint, returning HTTP 200 (UP).
+
+![Application Health Checker - UP](./application-health-checker/screenshots/application-health-checker-up.png)
+
+### 2.2 Failure Test
+
+The application failure scenario can also be demonstrated by running:
+
+```bash
+./application-health-checker.sh http://127.0.0.1:9999
+```
+
+Expected result:
+
+```text
+DOWN - http://127.0.0.1:9999 (HTTP 000)
+```
+
+## 3. GitHub Repository Evidence
+
+- [Main Repository – Wisecow Kubernetes Deployment](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment)
+- [Problem Statement 2 – Linux Automation Projects](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment/tree/main/project-2)
+- [System Health Monitoring Script](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment/tree/main/project-2/system-health-monitor)
+- [Application Health Checker](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment/tree/main/project-2/application-health-checker)
+- [Screenshot Evidence Commit](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment/commit/3ff71b92ea1db9914559a1913abb08a072aa48e0)
