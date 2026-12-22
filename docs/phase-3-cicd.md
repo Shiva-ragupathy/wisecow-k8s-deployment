@@ -162,4 +162,40 @@ Verified results:
 Successful deployment image tag:
 
 ```text
-shivark1996/wisecow:9ded674ff08268aa54aed9e8c7
+shivark1996/wisecow:9ded674ff08268aa54aed9e8c7ca07d9993227cb
+```
+
+GitHub Actions workflow:
+
+[View Wisecow CI/CD Workflow](https://github.com/Shiva-ragupathy/wisecow-k8s-deployment/actions/workflows/ci-cd.yaml)
+
+## 8. Evidence
+
+### CI/CD Architecture
+
+![CI/CD Architecture](images/phase-3-ci-cd-architecture.png)
+
+### Docker Image Push
+
+![Docker Push Success](images/phase-3-docker-push-success.png)
+
+### Self-hosted Runner Configuration
+
+![Self-hosted Runner](images/phase-3-runner-installation.png)
+
+### Kubernetes Automated Deployment
+
+![Minikube Deployment](images/phase-3-minikube-deployment.png)
+
+## 9. Outcome
+
+- GitHub Actions pipeline configured successfully.
+- Docker image build and publishing automated.
+- Commit-based Docker image tagging implemented.
+- Self-hosted runner configured for local Kubernetes access.
+- Kubernetes deployment automated through the CI/CD workflow.
+- Successful workflow execution and rollout verified.
+
+## 10. Status
+
+**Completed – Docker image publishing and automated Kubernetes deployment verified successfully.**
