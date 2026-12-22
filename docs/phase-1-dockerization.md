@@ -1,77 +1,123 @@
-
 # Phase 1 – Dockerization of Wisecow Application
 
 ## 1. Objective
 
-The objective of this phase is to containerize the Wisecow Bash application using Docker.
+The objective of this phase was to containerize the Wisecow Bash application using Docker.
 
-The application and its required dependencies will be packaged into a Docker image so that it can run consistently across different environments.
+The application and its required dependencies were packaged into a Docker image so that it could run consistently across different environments.
 
 ## 2. Application Details
 
-- Application: Wisecow
-- Application type: Bash-based HTTP server
-- Default port: 4499
-- Main script: wisecow.sh
-- Dependencies:
-  - fortune-mod
-  - cowsay
-  - netcat
+- **Application:** Wisecow
+- **Application type:** Bash-based HTTP server
+- **Default port:** 4499
+- **Main script:** `wisecow.sh`
+- **Base image:** Ubuntu 24.04
+- **Dependencies:**
+  - `fortune-mod`
+  - `fortunes-min`
+  - `cowsay`
+  - `netcat-openbsd`
+  - `ca-certificates`
 
-## 3. Architecture Diagram
+## 3. Architecture
 
-```mermaid
-flowchart TD
-    A["Wisecow Source Code"] --> B["Dockerfile"]
-    B --> C["Install Dependencies"]
-    C --> D["Copy Application Script"]
-    D --> E["Build Docker Image"]
-    E --> F["Run Docker Container"]
-    F --> G["Expose Port 4499"]
-    G --> H["Browser Access"]
-    H --> I["Wisdom Displayed"]
+```text
+        User / Browser
+              |
+              | HTTP Request
+              | localhost:4499
+              v
+       Docker Container
+              |
+              v
+       Wisecow Application
+          (wisecow.sh)
+              |
+       -----------------
+       |       |       |
+    Fortune  Cowsay  Netcat
+       |
+       v
+   HTTP Response
+       |
+       v
+    User / Browser
 ```
 
-## 4. Implementation Tasks
+## 4. Implementation
 
-1. Inspect the application source code.
-2. Identify application dependencies.
-3. Create a Dockerfile.
-4. Create a .dockerignore file.
-5. Build the Docker image.
-6. Run the Docker container.
-7. Test application accessibility through the browser.
+The following tasks were completed:
 
-## 5. Expected Deliverables
+1. Inspected the application source code.
+2. Identified the application dependencies.
+3. Created a Dockerfile using Ubuntu 24.04 as the base image.
+4. Installed the required application dependencies.
+5. Configured the application working directory and exposed port 4499.
+6. Created a `.dockerignore` file to exclude unnecessary files from the Docker build context.
+7. Built the Docker image.
+8. Started the application inside a Docker container.
+9. Verified application accessibility.
 
-- Dockerfile
-- .dockerignore
-- Successfully built Docker image
-- Running Docker container
-- Browser-based application validation
+## 5. Docker Configuration
 
-## 6. Validation
+The Dockerfile packages the application and its dependencies into a container image.
 
-The following commands will be used during implementation:
+The container exposes port `4499`, which is used by the Wisecow HTTP server.
+
+The `.dockerignore` file helps prevent unnecessary files from being included in the Docker build context.
+
+## 6. Validation Commands
+
+Build the Docker image:
 
 ```bash
 docker build -t wisecow:latest .
+```
+
+Verify the image:
+
+```bash
 docker images
+```
+
+Run the container:
+
+```bash
 docker run -d -p 4499:4499 --name wisecow wisecow:latest
+```
+
+Check the running container:
+
+```bash
 docker ps
+```
+
+Inspect application logs:
+
+```bash
 docker logs wisecow
 ```
 
-Application URL:
+Access the application:
 
+```text
 http://localhost:4499
+```
 
 ## 7. Evidence
 
-Screenshots will be added after successful implementation.
+The following screenshot demonstrates the successful Docker deployment and application response.
 
-Location: screenshots/phase-1/
+![Phase 1 Docker Deployment](images/phase-1-docker-deployment-output.png)
 
-## 8. Status
+## 8. Outcome
 
-Planned – Implementation pending.
+- Docker image successfully built.
+- Application dependencies installed inside the container.
+- Wisecow application successfully executed inside Docker.
+- Application response verified through port 4499.
+
+## 9. Status
+
+**Completed – Dockerization and application validation successful.**

@@ -1,69 +1,168 @@
-
 # Phase 2 – Kubernetes Deployment
 
 ## 1. Objective
 
-Deploy the containerized Wisecow application on a Kubernetes cluster using Minikube.
+The objective of this phase was to deploy the containerized Wisecow application on a Kubernetes cluster using Minikube.
 
-The application will be managed through Kubernetes Deployment and exposed through a Kubernetes Service.
+Kubernetes Deployment manages the application Pod, while a Kubernetes NodePort Service exposes the application for external access.
 
-## 2. Tools
+## 2. Tools and Technologies
 
 - Minikube
 - kubectl
 - Docker Desktop
-- Kubernetes YAML manifests
+- Kubernetes
+- YAML manifests
+- Docker container image
 
-## 3. Architecture Diagram
+## 3. Architecture
 
-```mermaid
-flowchart TD
-    A["Developer"] --> B["kubectl"]
-    B --> C["Minikube Cluster"]
-    C --> D["Kubernetes Deployment"]
-    D --> E["Wisecow Pod"]
-    E --> F["Wisecow Container"]
-    F --> G["Application Port 4499"]
-    H["Browser"] --> I["Kubernetes Service"]
-    I --> E
+```text
+          User / Browser
+                |
+                | HTTP Request
+                v
+       Minikube NodePort
+          Port: 30499
+                |
+                v
+       Kubernetes Service
+        wisecow-service
+          Port: 80
+                |
+                v
+       Kubernetes Deployment
+            wisecow
+                |
+                v
+          Wisecow Pod
+                |
+                v
+         Container Port
+              4499
+                |
+                v
+        Wisecow Application
 ```
 
-## 4. Implementation Tasks
+## 4. Implementation
 
-1. Install Minikube.
-2. Start the Kubernetes cluster.
-3. Configure kubectl.
-4. Create Kubernetes Deployment manifest.
-5. Create Kubernetes Service manifest.
-6. Deploy Wisecow into Kubernetes.
-7. Verify pod and service status.
-8. Access the application through the browser.
+The following tasks were completed:
 
-## 5. Expected Deliverables
+1. Installed Minikube.
+2. Started the Kubernetes cluster using the Docker driver.
+3. Configured kubectl to communicate with the Minikube cluster.
+4. Created the Kubernetes Deployment manifest.
+5. Created the Kubernetes Service manifest.
+6. Loaded the locally built Docker image into Minikube.
+7. Deployed the Wisecow application.
+8. Verified Pod, Deployment and Service status.
+9. Accessed the application through the Kubernetes Service.
 
-- kubernetes/deployment.yaml
-- kubernetes/service.yaml
-- Running Kubernetes Pod
-- Active Kubernetes Service
-- Accessible Wisecow application
+## 5. Kubernetes Configuration
 
-## 6. Validation Commands
+### Deployment
+
+File: `kubernetes/deployment.yaml`
+
+The Deployment manages the Wisecow application Pod and maintains the desired replica count.
+
+- Deployment name: `wisecow`
+- Replicas: 1
+- Container port: 4499
+- Image: `wisecow:latest`
+- Image pull policy: `IfNotPresent`
+
+### Service
+
+File: `kubernetes/service.yaml`
+
+A NodePort Service exposes the application through the Minikube node.
+
+- Service name: `wisecow-service`
+- Service type: `NodePort`
+- Service port: 80
+- Target port: 4499
+- NodePort: 30499
+
+## 6. Deployment and Validation Commands
+
+Check Minikube status:
 
 ```bash
 minikube status
+```
+
+Check Kubernetes nodes:
+
+```bash
 kubectl get nodes
+```
+
+Load the Docker image into Minikube:
+
+```bash
+minikube image load wisecow:latest
+```
+
+Apply the Deployment:
+
+```bash
+kubectl apply -f kubernetes/deployment.yaml
+```
+
+Apply the Service:
+
+```bash
+kubectl apply -f kubernetes/service.yaml
+```
+
+Verify Pods:
+
+```bash
 kubectl get pods
+```
+
+Verify Deployment:
+
+```bash
 kubectl get deployments
+```
+
+Verify Service:
+
+```bash
 kubectl get services
-kubectl describe deployment wisecow
+```
+
+Get the application Service URL:
+
+```bash
+minikube service wisecow-service --url
 ```
 
 ## 7. Evidence
 
-Screenshots will be added after successful implementation.
+### Minikube Cluster
 
-Location: screenshots/phase-2/
+![Minikube Cluster](images/phase-2-cluster.png)
 
-## 8. Status
+### Kubernetes Deployment
 
-Planned – Implementation pending.
+![Kubernetes Deployment](images/phase-2-deployment.png)
+
+### kubectl Installation and Configuration
+
+![kubectl Installation](images/phase-2-kubectl-installation.png)
+
+## 8. Outcome
+
+- Minikube Kubernetes cluster started successfully.
+- Kubernetes Deployment created successfully.
+- Wisecow Pod started and application became available.
+- NodePort Service configured successfully.
+- Application accessibility verified through the Kubernetes Service.
+
+## 9. Status
+
+**Completed – Kubernetes deployment and application validation successful.**
