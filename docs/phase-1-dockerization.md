@@ -1,127 +1,123 @@
-# Phase 2 – Kubernetes Deployment
+# Phase 1 – Dockerization of Wisecow Application
 
 ## 1. Objective
 
-The objective of this phase was to deploy the containerized Wisecow application on a Kubernetes cluster using Minikube.
+The objective of this phase was to containerize the Wisecow Bash application using Docker.
 
-Kubernetes Deployment manages the application Pod, while a Kubernetes NodePort Service exposes the application for external access.
+The application and its required dependencies were packaged into a Docker image so that it could run consistently across different environments.
 
-## 2. Tools and Technologies
+## 2. Application Details
 
-- Minikube
-- kubectl
-- Docker Desktop
-- Kubernetes
-- YAML manifests
-- Docker container image
+- **Application:** Wisecow
+- **Application type:** Bash-based HTTP server
+- **Default port:** 4499
+- **Main script:** `wisecow.sh`
+- **Base image:** Ubuntu 24.04
+- **Dependencies:**
+  - `fortune-mod`
+  - `fortunes-min`
+  - `cowsay`
+  - `netcat-openbsd`
+  - `ca-certificates`
 
 ## 3. Architecture
 
 ```text
-          User / Browser
-                |
-                | HTTP Request
-                v
-       Minikube NodePort
-          Port: 30499
-                |
-                v
-       Kubernetes Service
-        wisecow-service
-          Port: 80
-                |
-                v
-       Kubernetes Deployment
-            wisecow
-                |
-                v
-          Wisecow Pod
-                |
-                v
-         Container Port
-              4499
-                |
-                v
-        Wisecow Application
+        User / Browser
+              |
+              | HTTP Request
+              | localhost:4499
+              v
+       Docker Container
+              |
+              v
+       Wisecow Application
+          (wisecow.sh)
+              |
+       -----------------
+       |       |       |
+    Fortune  Cowsay  Netcat
+       |
+       v
+   HTTP Response
+       |
+       v
+    User / Browser
 ```
 
 ## 4. Implementation
 
 The following tasks were completed:
 
-1. Installed Minikube.
-2. Started the Kubernetes cluster using the Docker driver.
-3. Configured kubectl to communicate with the Minikube cluster.
-4. Created the Kubernetes Deployment manifest.
-5. Created the Kubernetes Service manifest.
-6. Loaded the locally built Docker image into Minikube.
-7. Deployed the Wisecow application.
-8. Verified Pod, Deployment and Service status.
-9. Accessed the application through the Kubernetes Service.
+1. Inspected the application source code.
+2. Identified the application dependencies.
+3. Created a Dockerfile using Ubuntu 24.04 as the base image.
+4. Installed the required application dependencies.
+5. Configured the application working directory and exposed port 4499.
+6. Created a `.dockerignore` file to exclude unnecessary files from the Docker build context.
+7. Built the Docker image.
+8. Started the application inside a Docker container.
+9. Verified application accessibility.
 
-## 5. Kubernetes Configuration
+## 5. Docker Configuration
 
-### Deployment
+The Dockerfile packages the application and its dependencies into a container image.
 
-File: `kubernetes/deployment.yaml`
+The container exposes port `4499`, which is used by the Wisecow HTTP server.
 
-The Deployment manages the Wisecow application Pod and maintains the desired replica count.
+The `.dockerignore` file helps prevent unnecessary files from being included in the Docker build context.
 
-- Deployment name: `wisecow`
-- Replicas: 1
-- Container port: 4499
-- Image: `wisecow:latest`
-- Image pull policy: `IfNotPresent`
+## 6. Validation Commands
 
-### Service
-
-File: `kubernetes/service.yaml`
-
-A NodePort Service exposes the application through the Minikube node.
-
-- Service name: `wisecow-service`
-- Service type: `NodePort`
-- Service port: 80
-- Target port: 4499
-- NodePort: 30499
-
-## 6. Deployment and Validation Commands
-
-Check Minikube status:
+Build the Docker image:
 
 ```bash
-minikube status
+docker build -t wisecow:latest .
 ```
 
-Check Kubernetes nodes:
+Verify the image:
 
 ```bash
-kubectl get nodes
+docker images
 ```
 
-Load the Docker image into Minikube:
+Run the container:
 
 ```bash
-minikube image load wisecow:latest
+docker run -d -p 4499:4499 --name wisecow wisecow:latest
 ```
 
-Apply the Deployment:
+Check the running container:
 
 ```bash
-kubectl apply -f kubernetes/deployment.yaml
+docker ps
 ```
 
-Apply the Service:
+Inspect application logs:
 
 ```bash
-kubectl apply -f kubernetes/service.yaml
+docker logs wisecow
 ```
 
-Verify Pods:
+Access the application:
 
-```bash
-kubectl get pods
+```text
+http://localhost:4499
 ```
 
-Verify Deployment:
+## 7. Evidence
 
+The following screenshot demonstrates the successful Docker deployment and application response.
+
+![Phase 1 Docker Deployment](images/phase-1-docker-deployment-output.png)
+
+## 8. Outcome
+
+- Docker image successfully built.
+- Application dependencies installed inside the container.
+- Wisecow application successfully executed inside Docker.
+- Application response verified through port 4499.
+
+## 9. Status
+
+**Completed – Dockerization and application validation successful.**
